@@ -1,9 +1,24 @@
 package nationalize;
 
-import com.google.gson.annotations.SerializedName;
+import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
-import java.util.List;
+public class Nationality {
 
-public record Nationality(long count, String name, @SerializedName("country") List<Country> countries) {
-    public record Country(String countryId, float probability) {}
+    // A Nationality osztály saját mezői és metódusai jönnek ide
+
+    @Override
+    public String toString() {
+        return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
+    }
+
+    public static class Country {
+
+        // A Country osztály saját mezői és metódusai jönnek ide
+
+        @Override
+        public String toString() {
+            return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
+        }
+    }
 }
