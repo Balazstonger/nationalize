@@ -1,16 +1,9 @@
 package nationalize;
 
-import lombok.Data;
+import com.google.gson.annotations.SerializedName;
 
-@Data
-public class Nationality {
+import java.util.List;
 
-    // Ide jönnek a Nationality osztály mező deklarációi (pl. private String name;)
-
-    @Data
-    public static class Country {
-
-        // Ide jönnek a Country osztály mező deklarációi (pl. private String code;)
-
-    }
+public record Nationality(long count, String name, @SerializedName("country") List<Country> countries) {
+    public record Country(String countryId, float probability) {}
 }
