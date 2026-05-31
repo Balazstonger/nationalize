@@ -1,24 +1,16 @@
 package nationalize;
 
-import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
+import lombok.Data;
 
+@Data
 public class Nationality {
 
-    // A Nationality osztály saját mezői és metódusai jönnek ide
+    // Ide jönnek a Nationality osztály mező deklarációi (pl. private String name;)
 
-    @Override
-    public String toString() {
-        return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-    }
-
+    @Data
     public static class Country {
 
-        // A Country osztály saját mezői és metódusai jönnek ide
+        // Ide jönnek a Country osztály mező deklarációi (pl. private String code;)
 
-        @Override
-        public String toString() {
-            return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-        }
     }
 }
